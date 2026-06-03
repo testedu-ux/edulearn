@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EDULEARN — Éducation des enfants</title>
+  <meta name="description" content="EDULEARN : méthodes et ressources pour accompagner l’éducation des enfants (3–12 ans)." />
+  <style>
+    :root{
+      --bg:#0b1220;
+      --text:#eaf0ff;
+      --muted:#b9c6e4;
+
+      /* Bleu ciel */
+      --brand:#73c8ff;
+      --brand2:#45d6a0;
+
+      --ring: rgba(115,200,255,.35);
+      --shadow: 0 18px 50px rgba(0,0,0,.45);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans";
+      color:var(--text);
+      background:
+        radial-gradient(1100px 600px at 15% 10%, rgba(115,200,255,.22), transparent 55%),
+        radial-gradient(900px 500px at 85% 15%, rgba(69,214,160,.16), transparent 60%),
+        radial-gradient(900px 600px at 50% 110%, rgba(255,255,255,.06), transparent 55%),
+        var(--bg);
+      line-height:1.5;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:1100px; margin:0 auto; padding:24px}
+    header{
+      position:sticky; top:0; z-index:10;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(to bottom, rgba(11,18,32,.75), rgba(11,18,32,.35));
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    header .wrap{display:flex; align-items:center; justify-content:space-between; gap:16px}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.4px}
+    .logo{
+      width:38px; height:38px; border-radius:12px;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      box-shadow: 0 10px 30px rgba(115,200,255,.25);
+      position:relative;
+    }
+    .logo:after{
+      content:""; position:absolute; inset:10px 12px;
+      border-radius:10px; border:2px solid rgba(255,255,255,.55);
+      transform: rotate(10deg);
+    }
+    nav{display:flex; gap:16px; color:var(--muted); font-weight:600; font-size:14px}
+    nav a{padding:10px 10px; border-radius:12px}
+    nav a:hover{background:rgba(255,255,255,.06); color:var(--text)}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px; padding:12px 16px; border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      color:var(--text); font-weight:700;
+      box-shadow: 0 0 0 0 var(--ring);
+      transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+      cursor:pointer;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.09); box-shadow: 0 0 0 6px var(--ring)}
+    .btn.primary{
+      background: linear-gradient(135deg, var(--brand), #9ad8ff);
+      border-color: rgba(255,255,255,.14);
+    }
+
+    .hero{
+      padding:44px 0 24px;
+      display:grid; grid-template-columns: 1.15fr .85fr; gap:26px;
+      align-items:stretch;
+    }
+    .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 12px; border-radius:999px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      color:var(--muted); font-weight:700; font-size:13px;
+      width:fit-content;
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size: clamp(32px, 4vw, 48px);
+      line-height:1.08;
+      letter-spacing:-.8px;
+    }
+    .lead{color:var(--muted); font-size:16px; margin:0 0 18px}
+    .ctaRow{display:flex; gap:12px; flex-wrap:wrap; margin-top:14px}
+    .mini{color:var(--muted); font-size:13px; margin-top:10px}
+
+    .panel{
+      background: rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .heroCard{padding:18px; display:grid; gap:12px}
+    .statGrid{display:grid; grid-template-columns: repeat(3, 1fr); gap:10px}
+    .stat{
+      padding:12px; border-radius:16px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(16,26,46,.55);
+    }
+    .stat b{display:block; font-size:18px}
+    .stat span{color:var(--muted); font-size:12px}
+    .pillRow{display:flex; flex-wrap:wrap; gap:10px}
+    .pill{
+      padding:8px 10px; border-radius:999px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      color:var(--muted); font-weight:700; font-size:12px;
+    }
+
+    section{padding:26px 0}
+    .grid3{display:grid; grid-template-columns: repeat(3, 1fr); gap:14px}
+    .card{
+      padding:16px;
+      background: rgba(16,26,46,.55);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius);
+      box-shadow: 0 8px 24px rgba(0,0,0,.25);
+    }
+    .card h3{margin:8px 0 6px; font-size:16px}
+    .card p{margin:0; color:var(--muted); font-size:14px}
+    .icon{
+      width:40px; height:40px; border-radius:14px;
+      display:grid; place-items:center;
+      background: linear-gradient(135deg, rgba(115,200,255,.25), rgba(69,214,160,.18));
+      border:1px solid rgba(255,255,255,.12);
+    }
+
+    .twoCol{display:grid; grid-template-columns: 1fr 1fr; gap:14px}
+    .list{margin:10px 0 0; padding:0; list-style:none; display:grid; gap:10px}
+    .list li{
+      padding:12px; border-radius:16px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      color:var(--muted);
+    }
+    .list b{color:var(--text)}
+    .form{display:grid; gap:10px; margin-top:10px}
+    input, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(11,18,32,.55);
+      color:var(--text);
+      outline:none;
+    }
+    input:focus, textarea:focus{box-shadow: 0 0 0 6px var(--ring); border-color: rgba(115,200,255,.35)}
+    textarea{min-height:110px; resize:vertical}
+
+    footer{padding:26px 0 50px; color:var(--muted); font-size:13px}
+    .footRow{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap}
+    .smallLinks{display:flex; gap:12px; flex-wrap:wrap}
+    .smallLinks a{color:var(--muted)}
+    .smallLinks a:hover{color:var(--text)}
+
+    @media (max-width: 920px){
+      .hero{grid-template-columns: 1fr}
+      .grid3{grid-template-columns: 1fr}
+      .twoCol{grid-template-columns: 1fr}
+      nav{display:none}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="EDULEARN">
+        <div class="logo" aria-hidden="true"></div>
+        <div>EDULEARN</div>
+      </a>
+
+      <nav aria-label="Navigation">
+        <a href="#methodes">Méthodes</a>
+        <a href="#ressources">Ressources</a>
+        <a href="#blog">Articles</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a class="btn primary" href="#contact">Demander un guide</a>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <div>
+        <div class="badge">Éducation des enfants • 3–12 ans • Conseils concrets</div>
+        <h1>Aider chaque enfant à apprendre avec confiance.</h1>
+        <p class="lead">
+          EDULEARN propose des méthodes simples (attention, motivation, routines, émotions),
+          des activités et des ressources pour parents et enseignants.
+        </p>
+
+        <div class="ctaRow">
+          <a class="btn primary" href="#ressources">Voir les ressources</a>
+          <a class="btn" href="#methodes">Découvrir les méthodes</a>
+        </div>
+        <div class="mini">Sans jargon. Adapté au quotidien. Basé sur des bonnes pratiques.</div>
+      </div>
+
+      <aside class="panel heroCard" aria-label="Aperçu">
+        <div class="statGrid">
+          <div class="stat"><b>10 min</b><span>outils rapides</span></div>
+          <div class="stat"><b>+50</b><span>activités (à venir)</span></div>
+          <div class="stat"><b>1</b><span>objectif : progresser</span></div>
+        </div>
+        <div class="pillRow" aria-label="Thèmes">
+          <div class="pill">Lecture</div>
+          <div class="pill">Concentration</div>
+          <div class="pill">Maths</div>
+          <div class="pill">Émotions</div>
+          <div class="pill">Routines</div>
+          <div class="pill">Motivation</div>
+        </div>
+        <div class="card" style="margin:0">
+          <h3 style="margin:0 0 6px">Guide gratuit (PDF)</h3>
+          <p style="margin:0">“7 routines pour des devoirs sereins” — inscription (à connecter).</p>
+          <div class="form">
+            <input id="emailGuide" type="email" placeholder="Votre email" autocomplete="email" />
+            <button class="btn primary" id="btnGuide" type="button">Recevoir le guide</button>
+            <div id="msgGuide" class="mini" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="methodes">
+      <div class="grid3">
+        <div class="card">
+          <div class="icon">📘</div>
+          <h3>Apprendre à apprendre</h3>
+          <p>Méthodes de mémorisation, répétition espacée, cartes mentales (niveau enfant).</p>
+        </div>
+        <div class="card">
+          <div class="icon">🧠</div>
+          <h3>Concentration & attention</h3>
+          <p>Mini-routines, pauses efficaces, environnement de travail et objectifs clairs.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🤝</div>
+          <h3>Communication positive</h3>
+          <p>Encouragements, limites, gestion des conflits, autonomie et motivation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="ressources" class="twoCol">
+      <div class="card">
+        <h2 style="margin:0 0 8px">Ressources prêtes à utiliser</h2>
+        <p style="margin:0; color:var(--muted)">
+          Fiches, jeux éducatifs, routines visuelles, et modèles pour organiser la semaine.
+        </p>
+        <ul class="list">
+          <li><b>Fiche routine du soir</b> — calmer, préparer, dormir.</li>
+          <li><b>Tableau de motivation</b> — objectifs réalistes, suivi simple.</li>
+          <li><b>Jeux lecture</b> — syllabes, vocabulaire, compréhension.</li>
+          <li><b>Maths ludiques</b> — manipuler, visualiser, progresser.</li>
+        </ul>
+        <div class="ctaRow">
+          <a class="btn primary" href="#contact">Obtenir les fiches</a>
+          <a class="btn" href="#blog">Lire les articles</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 8px">Pour qui ?</h2>
+        <p style="margin:0; color:var(--muted)">Parents, enseignants, accompagnants : même base, adaptation facile.</p>
+        <ul class="list">
+          <li><b>Parents</b> — devoirs, routines, comportements, écrans.</li>
+          <li><b>Enseignants</b> — activités, gestion de classe, différenciation.</li>
+          <li><b>Accompagnants</b> — soutien (ressources structurées).</li>
+        </ul>
+        <div class="card" style="margin-top:12px">
+          <h3 style="margin:0 0 6px">Promesse EDULEARN</h3>
+          <p style="margin:0; color:var(--muted)">
+            Des outils simples, testables en 1 semaine, avec un suivi clair.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="blog">
+      <div class="card">
+        <h2 style="margin:0 0 10px">Articles (exemples)</h2>
+        <div class="grid3">
+          <div class="card">
+            <h3>Comment aider un enfant à se concentrer ?</h3>
+            <p>3 réglages simples + 2 jeux d’attention (5 minutes/jour).</p>
+          </div>
+          <div class="card">
+            <h3>Devoirs sans cris : une routine en 4 étapes</h3>
+            <p>Préparer, lancer, accompagner, clôturer (et éviter la bataille).</p>
+          </div>
+          <div class="card">
+            <h3>Motiver sans récompenses permanentes</h3>
+            <p>Renforcer l’effort, donner du choix, rendre visible le progrès.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="twoCol">
+      <div class="card">
+        <h2 style="margin:0 0 8px">Contact</h2>
+        <p style="margin:0; color:var(--muted)">
+          Décris l’âge de l’enfant et ton objectif (lecture, devoirs, comportement, confiance…).
+        </p>
+        <form class="form" id="contactForm">
+          <input name="name" placeholder="Votre nom" required />
+          <input name="email" type="email" placeholder="Votre email" required />
+          <textarea name="message" placeholder="Votre message" required></textarea>
+          <button class="btn primary" type="submit">Envoyer</button>
+          <div id="msgContact" class="mini" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 8px">À propos</h2>
+        <p style="margin:0; color:var(--muted)">
+          EDULEARN est une plateforme dédiée à l’éducation des enfants : méthodes, outils et ressources
+          pour mieux apprendre, mieux vivre l’école, et développer l’autonomie.
+        </p>
+        <ul class="list">
+          <li><b>Approche</b> : claire, bienveillante, orientée solutions.</li>
+          <li><b>Formats</b> : guides, activités, articles, ateliers (optionnel).</li>
+          <li><b>Prochaine étape</b> : newsletter + espace ressources.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footRow">
+        <div>© <span id="year"></span> EDULEARN. Tous droits réservés.</div>
+        <div class="smallLinks">
+          <a href="#top">Haut de page</a>
+          <a href="#contact">Contact</a>
+          <a href="#" onclick="alert('À ajouter : mentions légales / politique de confidentialité'); return false;">Mentions</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Démo : collecte guide (sans backend)
+    document.getElementById('btnGuide').addEventListener('click', () => {
+      const email = document.getElementById('emailGuide').value.trim();
+      const msg = document.getElementById('msgGuide');
+      if(!email || !email.includes('@')){
+        msg.textContent = "Entre un email valide (connexion à une newsletter à faire ensuite).";
+        return;
+      }
+      msg.textContent = "Merci ! (Démo) À connecter à Brevo/Mailchimp/Formspree.";
+    });
+
+    // Démo : contact (sans backend)
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('msgContact').textContent =
+        "Message prêt. (Démo) Dis-moi si tu veux l’envoi réel (EmailJS/Formspree).";
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
